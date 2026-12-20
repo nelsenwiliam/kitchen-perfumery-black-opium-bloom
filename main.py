@@ -22,8 +22,10 @@ Safety: flammable — keep from flames and eyes. Patch-test one dab inside your 
 def main() -> None:
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
+    text = ENTRY.strip() + "\n"
+    assert 1 <= len(text) <= 1000, len(text)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as fh:
-        fh.write(ENTRY)
+        fh.write(text)
 
 
 if __name__ == "__main__":
